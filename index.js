@@ -1,7 +1,7 @@
 const Sequelize = require('sequelize')
 const fs = require('node:fs');
 const path = require('node:path');
-const { Client, Events, GatewayIntentBits, Collection, Message, MessageFlags, GuildMembers, EmbedBuilder, Embed } = require('discord.js');
+const { Client, Events, GatewayIntentBits, Collection, Message, MessageFlags, GuildMembers, EmbedBuilder, Embed, Guild } = require('discord.js');
 const { token } = require('./config.json');
 const viewTicket = require('./commands/utility/view-ticket');
 
@@ -34,26 +34,6 @@ client.once(Events.ClientReady, async (readyClient) => {
     client.user.setPresence({ activities: [{ name: "in the orchard"}], status: "online"});
     console.log('Locked in and ready!');
 });
-
-// Check for date
-setInterval(async () => {
-    const date = new Date();
-    const currentDay = date.getDate();
-    if (currentDay == 15) {
-        const allEntries = await Tags.findAll({ where: { ticket: 0} });
-        var count = 0;
-        for (count in allEntries) {
-            await Tags.update({ ticket: 1 }, { where: { username: allEntries[count].username }});
-            count = count + 1;
-        }
-        const ticketDispurse = new EmbedBuilder()
-            .setColor(0xffd200)
-            .setTitle(`🎟️  Your monthly tickets have arrived!`)
-            .setDescription(`Please note that if you have one already, you won't be granted another until it's used.`);
-        const targetChannel = await interaction.guild.channels.fetch(`1304456647690682419`);
-        targetChannel.send({ content: `<@&1304456099315060767> <@&1304460169526116374>`, embeds: [ticketDispurse] });
-        }
-}, 86400000);
 
 client.commands = new Collection();
 
@@ -340,3 +320,24 @@ client.on(Events.InteractionCreate, async (interaction) => {
 })
 
 client.login(token);
+
+// Check for date
+setInterval(async () => {
+    const date = new Date();
+    const currentDay = date.getDate();
+    if (currentDay == 15) {
+        const allEntries = await Tags.findAll({ where: { ticket: 0} });
+        var count = 0;
+        for (count in allEntries) {
+            await Tags.update({ ticket: 1 }, { where: { username: allEntries[count].username }});
+            count = count + 1;
+        }
+        const targetGuild = await client.guilds.fetch(`943974141067952179`)
+        const ticketDispurse = new EmbedBuilder()
+            .setColor(0xffd200)
+            .setTitle(`🎟️  Your monthly tickets have arrived!`)
+            .setDescription(`Please note that if you have one already, you won't be granted another until it's used.`);
+        const targetChannel = await targetGuild.channels.fetch(`1304456647690682419`);
+        targetChannel.send({ content: `<@&1304456099315060767> <@&1304460169526116374>`, embeds: [ticketDispurse] });
+        }
+}, 86400000);
