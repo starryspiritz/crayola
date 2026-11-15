@@ -325,7 +325,7 @@ client.login(token);
 setInterval(async () => {
     const date = new Date();
     const currentDay = date.getDate();
-    if (currentDay == 15) {
+    if (currentDay == 16) {
         const allEntries = await Tags.findAll({ where: { ticket: 0} });
         var count = 0;
         for (count in allEntries) {
