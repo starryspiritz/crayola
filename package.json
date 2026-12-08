@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "discord.js": "^14.27.0",
+    "discord.js": "^14.28.1",
     "sequelize": "^6.37.8",
     "sqlite3": "^6.0.1"
   },
@@ -9,8 +9,10 @@
   "description": "",
   "main": "index.js",
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.7",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.9.0"
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
